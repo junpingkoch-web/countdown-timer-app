@@ -230,7 +230,7 @@
 
   let currentLang = "en";
   try {
-    const saved = localStorage.getItem(LANG_KEY);
+    const saved = localStorage.getItem("siteLang") || localStorage.getItem(LANG_KEY);
     if (saved && i18n[saved]) {
       currentLang = saved;
     } else {
@@ -285,10 +285,31 @@
   document.querySelectorAll(".lang-switch .lang-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       currentLang = btn.dataset.lang;
-      localStorage.setItem(LANG_KEY, currentLang);
+      try {
+        localStorage.setItem("siteLang", currentLang);
+        localStorage.setItem(LANG_KEY, currentLang);
+      } catch (e) {}
       applyLanguage();
     });
   });
+
+  (function initThemeToggle() {
+    const toggle = document.getElementById("theme-toggle");
+    if (!toggle) return;
+    function isDark() {
+      const attr = document.documentElement.getAttribute("data-theme");
+      if (attr === "dark") return true;
+      if (attr === "light") return false;
+      return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    }
+    toggle.setAttribute("aria-pressed", isDark() ? "true" : "false");
+    toggle.addEventListener("click", () => {
+      const next = isDark() ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("siteTheme", next); } catch (e) {}
+      toggle.setAttribute("aria-pressed", next === "dark" ? "true" : "false");
+    });
+  })();
 
   // ---------- Help modal ----------
   const helpModal = document.getElementById("helpModal");
