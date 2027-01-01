@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Christmas Countdown – How Many Days Until Christmas? | Countdown Studio</title>
 <meta name="description" content="A live countdown to Christmas Day, down to the second. Free, no sign-up, updates automatically for next year once the 25th has passed.">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://junpingkoch-web.github.io/countdown-timer-app/christmas-countdown/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%8F%B3%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
@@ -64,11 +64,13 @@
     'analytics_storage': 'denied', 'wait_for_update': 500
   });
   (function(){
+    if (typeof window.__tcfapi === 'function') return;
     var KEY='cookieConsent', saved=localStorage.getItem(KEY);
     function apply(g){ gtag('consent','update',{ad_storage:g?'granted':'denied',ad_user_data:g?'granted':'denied',ad_personalization:g?'granted':'denied',analytics_storage:g?'granted':'denied'}); }
     if (saved==='granted') { apply(true); }
     else if (saved!=='denied') {
       document.addEventListener('DOMContentLoaded', function(){
+        if (typeof window.__tcfapi === 'function') return;
         var b=document.createElement('div');
         b.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#242220;color:#F6F4EF;padding:14px 18px;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid #3E3A35;box-shadow:0 -2px 12px rgba(0,0,0,.25);';
         b.innerHTML='<span style="flex:1;min-width:240px;">This site uses cookies for analytics and to show ads. · Diese Website nutzt Cookies für Statistik und Werbung.</span><span style="display:flex;gap:8px;flex-shrink:0;"><button id="cc-reject" style="background:transparent;border:1px solid #8B8378;color:#F6F4EF;padding:8px 14px;border-radius:6px;cursor:pointer;">Essential only · Nur essenziell</button><button id="cc-accept" style="background:#C6A154;border:none;color:#171512;padding:8px 14px;border-radius:6px;cursor:pointer;font-weight:600;">Accept · Akzeptieren</button></span>';
@@ -159,6 +161,7 @@
         <a href="https://junpingkoch-web.github.io/contact.html" target="_blank" rel="noopener">Contact</a>
         <a href="https://junpingkoch-web.github.io/privacy.html" target="_blank" rel="noopener">Privacy</a>
         <a href="https://junpingkoch-web.github.io/terms.html" target="_blank" rel="noopener">Terms</a>
+        <a href="https://junpingkoch-web.github.io/impressum.html" target="_blank" rel="noopener">Impressum</a>
       </nav>
     </footer>
   </div>
@@ -185,7 +188,6 @@
         heroTitle: "距离圣诞节还有多少天？",
         heroLead: "实时倒计时到 12 月 25 日，在你的浏览器里精确到秒。",
         days: "天", hours: "时", minutes: "分", seconds: "秒",
-        adLabel: "广告",
         ctaBanner: "想倒计时到别的日期？比如生日、发布日或考试？",
         ctaButtonLabel: "打开倒计时工作室",
         targetLabel: "目标日期：",
@@ -206,7 +208,6 @@
         heroTitle: "How Many Days Until Christmas?",
         heroLead: "A live countdown to December 25th, calculated in your browser down to the second.",
         days: "Days", hours: "Hours", minutes: "Min", seconds: "Sec",
-        adLabel: "Advertisement",
         ctaBanner: "Want to count down to a different date — a birthday, a launch, an exam?",
         ctaButtonLabel: "Open Countdown Studio",
         targetLabel: "Target date:",
@@ -227,7 +228,6 @@
         heroTitle: "Wie viele Tage sind es noch bis Weihnachten?",
         heroLead: "Ein Live-Countdown bis zum 25. Dezember, berechnet in deinem Browser auf die Sekunde genau.",
         days: "Tage", hours: "Std", minutes: "Min", seconds: "Sek",
-        adLabel: "Anzeige",
         ctaBanner: "Möchtest du zu einem anderen Datum zählen — Geburtstag, Launch, Prüfung?",
         ctaButtonLabel: "Countdown Studio öffnen",
         targetLabel: "Zieldatum:",
